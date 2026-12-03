@@ -22,37 +22,92 @@
 class Program{
 public class AmusementPark{
     private int budget; //в начале игры задается конструктором по умолчанию
+    private int day;
+    
     private Attraction[] attracts; //масств всех аттракционов
     public AmusementPark(){
         //конструктор по умолчанию
     
     }
-    public int Budget(){//свойство для чтения и изменения}
+    public int Budget{//свойство для чтения и изменения}
+    public int Day{//для чтения и записи}
     public Attraction this[int i]{
         //индексатор с проверками для возвращения и записи аттракционов из массива
     }
+    
+    public void BuyAttraction(Attraction attract){
+    //покупка аттракциона по бюджету и лимиту аттракционов
+    }
+    public void SellAttraction(int i){
+    //добавление SellPrice в бюджет и удаление аттракциона
+    }
+    public void RepairAttraction(int i){
+    //вызорв repair по бюджету
+    }
+    
+
+    
+    
 }
 
 
 public class Attraction{
+    public const int wearConst = 5; //на сколько уменьшается выносливость за 1 запуск
+
+    private static int attractNum;
+    //кол-во аттракционов, с каждым вызовом конструктора увеличивается на 1
+    
     private string name; //тип аттракциона
     private int id; // уникальный номер аттракциона, который будет выдаваться при создании
 
     private int price; //цена уменьшается с износом
-    private int seats;
+    private int maintenance; //ежедневные затраты на 1 аттракцион
+    private int capacity;
     private int profit; //прибыль уменьшается с износом
     
 
-    private byte deterioration; //процент износа; зависит от кол-ва "запусков"
+    private byte durability; //процент "здоровья"; уменьшается из-за "запусков"
     аттракционов (зависит от кол-ва посетителей,
     равномерно распределяется на все аттракционы)
     //далее публичные св-ва только для чтения для всех этих полей 
+
+    public bool IsOperational{
+    //проверка больше ли здоровье нуля, иначе удаление, только для чтения
+    }
+
+    public int SellPrice{
+        //цена при продаже, только для чтения
+    }
+
+
+    public Attraction(string name, int price, int maintenance, int capacity, int profit){
+    //конструктор
+    }
+    
+    public  int Income(int visitors){
+
+    //прибыль полученная за кол-во посетителей
+    }
+    public void ApplyWear(int visitors, int attractNum){
+
+    //уменьшение прочности
+    }
+    public int GetRepairCost(){
+    //рассчитывает стоимость ремонта
+    (ранний ремонт стоит дешевле, чем капитальный ремонт сломанного аттракциона)
+    }
+
+    public void Repair(){
+    //восстановление прочности
+    }
+    
+    
 }
 
 
 void Main(){
     //игровой цикл
-    int people; //задающаяся рандомно (с определенными границами, которые определяются
+    int visitors; //задающаяся рандомно (с определенными границами, которые определяются
     кол-вом аттракционов) каждый игровой день величина посетителей
 }
 }
