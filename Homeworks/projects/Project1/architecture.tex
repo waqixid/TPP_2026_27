@@ -23,7 +23,7 @@ public class AmusementPark{
     private int budget; //в начале игры задается конструктором по умолчанию
     private int day;
     
-    private Attraction[] attracts; //масств всех аттракционов
+    private Attraction[] attracts; //массив всех аттракционов
     public AmusementPark(){
         //конструктор по умолчанию
     
@@ -43,26 +43,36 @@ public class AmusementPark{
     public void RepairAttraction(int i){
     //вызорв repair по бюджету
     }
-    
-
+    public void RemoveAttractionAt(int i){
+            //Вспомогательный метод удаления со сдвигом массива влево,
+            //чтобы не было "дыр" (null)
+    }
+    public void IsDurabilityOk(){
+        //Проверка всех аттракционов на то,
+        //что они еще полностью не сломались
+    }
+    public void Print(){
+        //вывод бюджета и списка всех аттракционов с хар-ками
+    }
     
     
 }
 
 
 public class Attraction{
-    public const int wearConst = 5; //на сколько уменьшается выносливость за 1 запуск
+    public const int wearConst = 5; //на сколько уменьшается выносливость за 1 день
 
     private static int attractNum;
-    //кол-во аттракционов, с каждым вызовом конструктора увеличивается на 1
+    //кол-во аттракционов, с каждой покупкой увеличивается на 1
+    //при удалении аттракционов уменьшается на 1
     
     private string name; //тип аттракциона
     private int id; // уникальный номер аттракциона, который будет выдаваться при создании
 
-    private int price; //цена уменьшается с износом
+    private int price; 
     private int maintenance; //ежедневные затраты на 1 аттракцион
-    private int capacity;
-    private int profit; //прибыль уменьшается с износом
+    private int capacity; //сколько людей за 1 запуск могут использовать аттракцион
+    private int profit; 
     
 
     private byte durability; //процент "здоровья"; уменьшается из-за "запусков"
@@ -85,15 +95,15 @@ public class Attraction{
     
     public  int Income(int visitors){
 
-    //прибыль полученная за кол-во посетителей
+    //прибыль полученная за кол-во запусков аттракциона
     }
-    public void ApplyWear(int visitors, int attractNum){
+    public void ApplyWear(){
 
     //уменьшение прочности
     }
     public int GetRepairCost(){
     //рассчитывает стоимость ремонта
-    (ранний ремонт стоит дешевле, чем капитальный ремонт сломанного аттракциона)
+    //(ранний ремонт стоит дешевле, чем капитальный ремонт сломанного аттракциона)
     }
 
     public void Repair(){
@@ -104,12 +114,25 @@ public class Attraction{
 }
 
 class Program{
-void Main(){
-    //игровой цикл
-    int visitors; //задающаяся рандомно (с определенными границами, которые определяются
+    int people; //задающаяся рандомно (с определенными границами, которые определяются
     кол-вом аттракционов) каждый игровой день величина посетителей
-}}
+    void Main(){
+        //игровой цикл
+        ..
+    }
+    public static AmusementPark Store(ref int num, AmusementPark park)
+    {//игровой процесс покупки в магазине}
+    
+}
 
 \end{verbatim}
+Есть два главных отдельных класса: AmusementPark и Attraction. Они не связаны наследованием, т.к. функции парка совсем не нужны аттракционам, а функция отдельного аттракциона - парку.
+\newline
+\newline
+Тем не менее, класс аттракционов "подчиняется" классу парка через массив аттракционов. Наличие массива позволяет перебирать все нужные функции каждого аттракциона.
+\newline
+\newline
+Каждый отдельный тип аттракциона будет инициализироваться в магазине, т.к. сам класс - просто шаблон с переменными, а не константами. 
+
 
 \end{document}

@@ -70,10 +70,11 @@ public class AmusementPark{
         {
             Console.WriteLine("Недостаточно средств для покупки!");
         }
+        else{
         budget -= attract.Price;
-        attracts[Attraction.AttractNum-1] = attract;
+        attracts[Attraction.AttractNum] = attract;
         Attraction.AttractNum++;
-        Console.WriteLine($"Куплен аттракцион: {attract.Name}!");
+        Console.WriteLine($"Куплен аттракцион: {attract.Name}!");}
     }
     public void SellAttraction(int i) //добавление SellPrice в бюджет и удаление аттракциона
     {
@@ -87,7 +88,7 @@ public class AmusementPark{
     {
 
         int cost = attracts[i].GetRepairCost;
-        Console.WriteLine("Цена за ремонт: ", cost);
+        
         if (cost == 0)
         {
             Console.WriteLine("Аттракцион в идеальном состоянии и не требует ремонта.");
@@ -98,9 +99,11 @@ public class AmusementPark{
             Console.WriteLine($"Недостаточно средств для ремонта! Нужно: {cost}");
             return;
         }
+        else{
         budget -= cost;
         attracts[i].Repair();
         Console.WriteLine($"Аттракцион {attracts[i].Name} отремонтирован за {cost}!");
+        }
     }
     public void RemoveAttractionAt(int i) // Вспомогательный метод удаления со сдвигом массива влево, чтобы не было "дыр" (null)
     {
@@ -125,9 +128,10 @@ public class AmusementPark{
 
     public void Print()
     {
+        Console.WriteLine("Бюджет парка: "+Budget);
         for(int i = 0; i< Attraction.AttractNum; i++)
         {
-            Console.WriteLine($"Аттракцион №{attracts[i].ID} \"{attracts[i].Name}\"; прибыль за продажу: {attracts[i].SellPrice}; ежедневные издержки: {attracts[i].Maintenance}; вместимость: {attracts[i].Capacity}; прибыль/чел.: {attracts[i].Profit}; выносливость: {attracts[i].Durability}");
+            Console.WriteLine($"{i+1}) Аттракцион №{attracts[i].ID} \"{attracts[i].Name}\"; прибыль за продажу: {attracts[i].SellPrice}; ежедневные издержки: {attracts[i].Maintenance}; вместимость: {attracts[i].Capacity}; прибыль/запуск: {attracts[i].Profit}; выносливость: {attracts[i].Durability}");
         }
     }
 }
@@ -143,7 +147,7 @@ public class Attraction{
     private int price; 
     private int maintenance; //ежедневные затраты на 1 аттракцион
     private int capacity;
-    private int profit; //прибыль уменьшается с износом
+    private int profit; //прибыль за 1 запуск аттракциона
     private byte durability; //процент "здоровья"; уменьшается из-за "запусков" аттракционов (зависит от кол-ва посетителей, равномерно распределяется на все аттракционы)
     //далее публичные св-ва только для чтения для всех этих полей 
     public static int AttractNum
@@ -188,8 +192,7 @@ public class Attraction{
 
     public int Profit
     {
-        get{return profit*durability/100;}
-
+        get{return profit;}
     }
 
     public byte Durability
@@ -197,7 +200,7 @@ public class Attraction{
         get{ return durability;}
         set
         {
-            if(value>0) durability = value;
+            if(value>0 && value<=100) durability = value;
             else if(value>100) durability=100;
             else durability = 0;
 
@@ -227,16 +230,21 @@ public class Attraction{
         this.capacity = capacity;
         this.profit = profit;
 
+        durability = 100;
+        
+        id = Attraction.AttractNum+1;
+
     }
     
     public  int Income(int visitors){
+        int money = visitors/capacity*profit;
+        if(visitors%capacity>0) money += profit;
+        return money;
 
-        return visitors/capacity*profit;
     }
-    public void ApplyWear()
-    {
+    public void ApplyWear(){
 
-        Durability -= wearConst;
+        Durability-=wearConst;
     }
     public int GetRepairCost{
         //рассчитывает стоимость ремонта (ранний ремонт стоит дешевле, чем капитальный ремонт сломанного аттракциона)
@@ -260,22 +268,187 @@ internal class Program
     private static void Main(string[] args)
         {
            int people;
+           int num;
             AmusementPark park = new AmusementPark();
             string n ="";
             while(park.Budget >= -10000 && n!="0")
         {
-            Console.WriteLine("День: ", park.Day);
-            people = rnd.Next(Attraction.AttractNum*2, Attraction.AttractNum*5);
+            Console.WriteLine("День: "+ park.Day+"   Бюджет до прихода посетителей: "+park.Budget);
+            people = rnd.Next(Attraction.AttractNum*5, Attraction.AttractNum*10);
+            Console.WriteLine("Кол-во посетителей сегодня: "+ people);
+            if (Attraction.AttractNum > 0)
+            {
+                for (int i =0; i< Attraction.AttractNum; i++)
+                {
+                    park.Budget+= park[i].Income(people);
+                    park[i].ApplyWear();
+                    park.Budget -= park[i].Maintenance;
+                    
+                }
+                park.IsDurabilityOk();
+                Console.WriteLine("Конец дня: ");
+                park.Print();
 
+                
 
-            Console.WriteLine("Если вы хотите завершить игру, напишите 0. Иначе нажмите любую другую кнопку");
-            n = Console.ReadLine();
+            }
+            
+            
+            if (Attraction.AttractNum > 0)
+            {
+                Console.WriteLine("Если вы хотите завершить игру, напишите 0. Или выберите какую-то из команд (число): 1) купить новый аттракцион; 2) продать аттракцион; 3) отремонтировать аттракцион. Любое другое значение - ничего не делать");
+                n = Console.ReadLine();
+                if(n=="0") break;
+                switch (n){
+                case "1":
+
+                num = 1;
+                        while (num != 0)
+                        {
+                            park = Store(ref num, park);
+
+                        }
+
+                    
+
+                break;
+
+                case "2":
+
+                        num = 1;
+                        while (num != 0)
+                        {
+                            Console.WriteLine("Какой аттракцион вы хотите продать? Напишите номер (число перед скобкой). Чтобы выйти из окна продажи, напишите 0");
+
+                            Console.WriteLine();
+
+                            park.Print();
+
+                            num = int.Parse(Console.ReadLine());
+                            
+                            if(num<1 || num>Attraction.AttractNum) continue;
+                            Console.WriteLine("Вы точно хотите сделать это? Да - 1, нет - любое другое значение");
+                            int n1 = int.Parse(Console.ReadLine());
+                            if(n1!=1){ num=-1;}
+
+                            if (num != -1)
+                            {
+                                park.SellAttraction(num-1);
+
+                            }
+
+                        }
+                    
+                break;
+
+                case "3":
+                
+                        num = 1;
+                        while (num != 0)
+                        {
+                            Console.WriteLine("Какой аттракцион вы хотите починить? Напишите номер (число перед скобкой). Чтобы выйти из окна починки, напишите 0");
+
+                            Console.WriteLine();
+
+                            park.Print();
+
+                            num = int.Parse(Console.ReadLine());
+                            if(num<1 || num>Attraction.AttractNum) continue;
+                            Console.WriteLine("Цена ремонта: "+park[num-1].GetRepairCost);
+                            Console.WriteLine("Вы точно хотите сделать это? Да - 1, нет - любое другое значение");
+                            int n1 = int.Parse(Console.ReadLine());
+                            if(n1!=1){ num=-1;}
+
+                            if (num != -1)
+                            {
+                                park.RepairAttraction(num-1);
+
+                            }
+
+                        }
+                break;
+
+                }
+            }
+            else
+            {
+                Console.WriteLine("Если вы хотите завершить игру, напишите 0. Или выберите какую-то из команду (число): 1) купить новый аттракцион. Любое другое значение - ничего не делать");
+                n = Console.ReadLine();
+                if(n=="0") break;
+                
+                if(n=="1"){
+                num = 1;
+                        while (num != 0)
+                        {
+                            park = Store(ref num, park);
+
+                        }
+
+                }
+            
         }
-        if (n != "0")
+        park.Day+=1;}
+        if (park.Budget<-10000)
         {
             Console.WriteLine("Вы проиграли! Ваш бюджет достиг бездны. Вы никогда не выйдете из долгов. Надо начинать новую жизнь. ");
         }
 
-        }
+        
         
     }
+    
+    public static AmusementPark Store(ref int num, AmusementPark park)
+    {
+        Console.WriteLine("Вы вошли в магазин! Выберите номер указанных далее аттракционов для покупки. Если впишете 0, то вы выйдете из магазина");
+        Console.WriteLine("1 - Американские горки; цена покупки: 20 000; ежедневные издержки: 1 500; вместимость: 20; прибыль/запуск: 2 000");
+        Console.WriteLine("2 - Колесо обозрения; цена покупки: 15 000; ежедневные издержки: 300; вместимость: 100; прибыль/запуск: 800");
+        Console.WriteLine("3 - Карусель; цена покупки: 5 000; ежедневные издержки: 150; вместимость: 10; прибыль/запуск: 200");
+        Console.WriteLine("4 - Силомер; цена покупки: 1 500; ежедневные издержки: 20; вместимость: 2; прибыль/запуск: 30");
+        Console.WriteLine("5 - Тир; цена покупки: 500; ежедневные издержки: 10; вместимость: 3; прибыль/запуск: 24");
+
+        Console.WriteLine();
+        Console.WriteLine("Бюджет парка: "+park.Budget);
+
+        num = int.Parse(Console.ReadLine());
+
+        if(num < 1 || num >5) return park;
+        Console.WriteLine("Вы точно хотите сделать это? Да - 1, нет - любое другое значение");
+        int n1 = int.Parse(Console.ReadLine());
+        if(n1!=1){ num=-1;}
+        
+        switch(num){
+        
+        case 1:
+            park.BuyAttraction(new Attraction("Американские горки", 20000, 1500, 20, 2000));
+
+        break;
+
+        case 2:
+            park.BuyAttraction(new Attraction("Колесо обозрения", 15000, 300, 100, 800));
+
+        break;
+
+        case 3:
+            park.BuyAttraction(new Attraction("Карусель", 5000, 150, 10, 200));
+
+        break;
+        case 4:
+            park.BuyAttraction(new Attraction("Силомер", 1500, 20, 2, 30));
+
+        break;
+
+        case 5:
+            park.BuyAttraction(new Attraction("Тир", 500, 10, 3, 24));
+
+        break;
+
+        }
+        return park;
+        
+    }
+
+
+    }
+
+
+
