@@ -1,0 +1,15 @@
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\bin\Debug\net10.0\VirtualPark.exe
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\bin\Debug\net10.0\VirtualPark.deps.json
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\bin\Debug\net10.0\VirtualPark.runtimeconfig.json
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\bin\Debug\net10.0\VirtualPark.dll
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\bin\Debug\net10.0\VirtualPark.pdb
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\VirtualPark.GeneratedMSBuildEditorConfig.editorconfig
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\VirtualPark.AssemblyInfoInputs.cache
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\VirtualPark.AssemblyInfo.cs
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\VirtualPark.csproj.CoreCompileInputs.cache
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\VirtualPark.sourcelink.json
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\VirtualPark.dll
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\refint\VirtualPark.dll
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\VirtualPark.pdb
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\VirtualPark.genruntimeconfig.cache
+D:\WorkGit\Homeworks\projects\Project1\VirtualPark\obj\Debug\net10.0\ref\VirtualPark.dll
