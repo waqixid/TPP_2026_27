@@ -129,7 +129,7 @@ public class AmusementPark{
         Console.WriteLine("Бюджет парка: "+Budget);
         for(int i = 0; i< Attraction.AttractNum; i++)
         {
-            Console.WriteLine($"Аттракцион №{attracts[i].ID} \"{attracts[i].Name}\"; прибыль за продажу: {attracts[i].SellPrice}; ежедневные издержки: {attracts[i].Maintenance}; вместимость: {attracts[i].Capacity}; прибыль/запуск: {attracts[i].Profit}; выносливость: {attracts[i].Durability}");
+            Console.WriteLine($"{i}) Аттракцион №{attracts[i].ID} \"{attracts[i].Name}\"; прибыль за продажу: {attracts[i].SellPrice}; ежедневные издержки: {attracts[i].Maintenance}; вместимость: {attracts[i].Capacity}; прибыль/запуск: {attracts[i].Profit}; выносливость: {attracts[i].Durability}");
         }
     }
 }
