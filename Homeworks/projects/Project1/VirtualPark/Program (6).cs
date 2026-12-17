@@ -67,14 +67,16 @@ public class AmusementPark{
         {
             Console.WriteLine("В парке больше нет свободного места (максимум 30)!");
         }
-        if (budget < attract.Price)
+        else if (budget < attract.Price)
         {
             Console.WriteLine("Недостаточно средств для покупки!");
         }
+        else{
         budget -= attract.Price;
-        attracts[Attraction.AttractNum-1] = attract;
+        attracts[Attraction.AttractNum] = attract;
         Attraction.AttractNum++;
         Console.WriteLine($"Куплен аттракцион: {attract.Name}!");
+        }
     }
     public void SellAttraction(int i) //добавление SellPrice в бюджет и удаление аттракциона
     {
@@ -91,7 +93,7 @@ public class AmusementPark{
             Console.WriteLine("Аттракцион в идеальном состоянии и не требует ремонта.");
             return;
         }
-        if (budget < cost)
+        else if (budget < cost)
         {
             Console.WriteLine($"Недостаточно средств для ремонта! Нужно: {cost}");
             return;

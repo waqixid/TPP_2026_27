@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VirtualPark")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9b347ec523579a390503283b43cd5cc233f9a324")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+58d858ad6f25f54a45f893590927da81992d7275")]
 [assembly: System.Reflection.AssemblyProductAttribute("VirtualPark")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VirtualPark")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
